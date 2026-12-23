@@ -21,7 +21,7 @@ select tests.create_supabase_user('mr-teacher@test.local') as v_teacher \gset
 insert into family_members (family_id, user_id, relationship)
   values ('f2000000-0000-0000-0000-000000000031', :'v_parent'::uuid, 'parent');
 insert into students (id, family_id, first_name, last_name, grade_level, user_id) values
-  ('f2000000-0000-0000-0000-000000000041', 'f2000000-0000-0000-0000-000000000031', 'Mr', 'Student', 'HS9', :'v_student'::uuid);
+  ('f2000000-0000-0000-0000-000000000041', 'f2000000-0000-0000-0000-000000000031', 'Mr', 'Student', 'Gr9', :'v_student'::uuid);
 insert into enrollments (student_id, class_id, session_id, status) values
   ('f2000000-0000-0000-0000-000000000041', 'f2000000-0000-0000-0000-000000000021', 'f2000000-0000-0000-0000-000000000011', 'active');
 insert into user_roles (user_id, role, scope_type, scope_id, is_active)

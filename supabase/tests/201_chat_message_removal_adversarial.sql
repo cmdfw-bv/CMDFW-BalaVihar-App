@@ -40,9 +40,9 @@ select tests.create_supabase_user('mra-admin@test.local') as v_admin \gset
 insert into family_members (family_id, user_id, relationship)
   values ('f2010000-0000-0000-0000-000000000031', :'v_parent_a'::uuid, 'parent');
 insert into students (id, family_id, first_name, last_name, grade_level, user_id) values
-  ('f2010000-0000-0000-0000-000000000041', 'f2010000-0000-0000-0000-000000000031', 'Mra', 'StudentA', 'HS9', :'v_student_a'::uuid),
-  ('f2010000-0000-0000-0000-000000000042', 'f2010000-0000-0000-0000-000000000031', 'Mra', 'StudentB', 'HS9', :'v_student_b'::uuid),
-  ('f2010000-0000-0000-0000-000000000043', 'f2010000-0000-0000-0000-000000000031', 'Mra', 'StudentC', 'HS9', :'v_student_c'::uuid);
+  ('f2010000-0000-0000-0000-000000000041', 'f2010000-0000-0000-0000-000000000031', 'Mra', 'StudentA', 'Gr9', :'v_student_a'::uuid),
+  ('f2010000-0000-0000-0000-000000000042', 'f2010000-0000-0000-0000-000000000031', 'Mra', 'StudentB', 'Gr9', :'v_student_b'::uuid),
+  ('f2010000-0000-0000-0000-000000000043', 'f2010000-0000-0000-0000-000000000031', 'Mra', 'StudentC', 'Gr9', :'v_student_c'::uuid);
 insert into enrollments (student_id, class_id, session_id, status) values
   ('f2010000-0000-0000-0000-000000000041', 'f2010000-0000-0000-0000-0000000000a1', 'f2010000-0000-0000-0000-000000000011', 'active'),
   ('f2010000-0000-0000-0000-000000000042', 'f2010000-0000-0000-0000-0000000000b1', 'f2010000-0000-0000-0000-000000000011', 'active'),

@@ -38,8 +38,8 @@ select tests.create_supabase_user('rmo-nobody@test.local') as v_nobody \gset
 insert into family_members (family_id, user_id, relationship)
   values ('f2020000-0000-0000-0000-000000000031', :'v_parent_a'::uuid, 'parent');
 insert into students (id, family_id, first_name, last_name, grade_level, user_id) values
-  ('f2020000-0000-0000-0000-000000000041', 'f2020000-0000-0000-0000-000000000031', 'Aarav', 'Mehta', 'HS9', :'v_student_a'::uuid),
-  ('f2020000-0000-0000-0000-000000000043', 'f2020000-0000-0000-0000-000000000032', 'Kavya', 'Rao',   'HS9', :'v_student_c'::uuid);
+  ('f2020000-0000-0000-0000-000000000041', 'f2020000-0000-0000-0000-000000000031', 'Aarav', 'Mehta', 'Gr9', :'v_student_a'::uuid),
+  ('f2020000-0000-0000-0000-000000000043', 'f2020000-0000-0000-0000-000000000032', 'Kavya', 'Rao',   'Gr9', :'v_student_c'::uuid);
 insert into enrollments (student_id, class_id, session_id, status) values
   ('f2020000-0000-0000-0000-000000000041', 'f2020000-0000-0000-0000-0000000000a1', 'f2020000-0000-0000-0000-000000000011', 'active'),
   ('f2020000-0000-0000-0000-000000000043', 'f2020000-0000-0000-0000-0000000000c1', 'f2020000-0000-0000-0000-000000000012', 'active');
