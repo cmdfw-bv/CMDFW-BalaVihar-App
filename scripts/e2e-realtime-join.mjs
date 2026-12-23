@@ -205,8 +205,11 @@ async function main() {
     mentionTargets: [],
   });
   check(
-    Object.keys(viaApi).sort().join(',') === 'body,conversation_id,created_at,id,mention_targets,sender_user_id',
-    'insertMessage saves and returns the row with the six columns the app reads',
+    // Nine since #113: sender_role, removed_at and removed_by_role drive the removed-message
+    // placeholder and the Remove button (chat-message-removal.md, "Client model").
+    Object.keys(viaApi).sort().join(',') ===
+      'body,conversation_id,created_at,id,mention_targets,removed_at,removed_by_role,sender_role,sender_user_id',
+    'insertMessage saves and returns the row with the nine columns the app reads',
   );
 
   const api = createMessagesApi(a.client);
