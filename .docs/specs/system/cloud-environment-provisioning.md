@@ -10,9 +10,10 @@
 > `supabase migration list --linked` against `cmdfw-bv-staging`. Two durable facts:
 > (1) the `20260910120000` / `20260915120000` note that previously said "not pushed
 > to any cloud project" was **wrong** — both have been on staging since September;
-> (2) `20261002120000` + `20261002130000` were applied to staging ahead of their PR
-> (#115) and were regularised by #117 with their original timestamps, so the ledger
-> reconciled with no `migration repair` — verified 2026-10-09, no remote-only rows.
+> (2) `20261002120000` + `20261002130000` were applied to staging before being
+> committed (drift tracked in #115), regularised by PR #117 with their original
+> timestamps, so the ledger reconciled with no `migration repair` — verified
+> 2026-10-09, no remote-only rows.
 > Staging currently trails `main` by whatever `/deploy-staging` has not yet pushed.
 
 ---
@@ -125,11 +126,11 @@ Not yet created. Same org, same region (**us-east-1**), name it `cmdfw-bv-prod`.
 ## 6. Acceptance (status 2026-09-07)
 
 - [x] Staging Supabase project exists, US region, migrations applied — see the migration-state note above; verify with `supabase migration list --linked`
-- [ ] Prod Supabase project exists, same region — **deferred, gated on #66** (§4.5)
+- [ ] Prod Supabase project exists, same region — **deferred** (§4.5; #66 gate lifted 2026-09-09 — ping @mehtamaulik-creator first)
 - [ ] **Prod project B passes `supabase/checks/cloud_fixture_absence.sql`** — blocking; provisioning is not complete without it (§4.5 step 3). Not tickable until project B exists
 - [x] Netlify site imported, building from `netlify.toml`
 - [x] Functions pinned to US-East (`us-east-2`)
 - [x] Per-context env vars set — service-role key scope to be tightened to Functions-only (§4 Hardening); no client leak, verified via #65 AC#4 scan
 - [x] Staging deploy proven (`main`→staging auto-deploy `ready`); the full smoke-test/`/promote` walk is **#65**
 
-**Net:** #9's staging half is complete. The single open item is prod project B, deferred + gated on #66.
+**Net:** #9's staging half is complete. The single open item is prod project B, deferred (#66 gate lifted; ping before creating).
